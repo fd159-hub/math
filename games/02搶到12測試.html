@@ -1,9 +1,0 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>搶到12（測試）</title>
-<style>body{background:#f7f6f0;color:#254f43;text-align:center;font:18px "Microsoft JhengHei",sans-serif;margin:6vh auto}main{background:white;padding:24px;margin:auto;width:min(80%,480px);border-radius:24px}button{font:inherit;padding:14px 24px;border:0;background:#276448;color:white;margin:6px;border-radius:14px}button:disabled{opacity:.35}ol{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0;list-style:none}li{padding:12px;background:#eee;border-radius:10px}b{font-size:24px}</style>
-<main>同步上架測試 · v0.1.0-preview<h1>搶到 12</h1>兩人輪流加 1 或 2，剛好到 12 就獲勝！<ol></ol><b aria-live="polite"></b><p><button>＋1</button><button>＋2</button></p><button>重新開始</button></main>
-<script>
-let n=0,p=1;const [a,b,r]=document.querySelectorAll('button'),board=document.querySelector('ol');
-function draw(){document.querySelector('b').textContent=n===12?'玩家 '+p+' 獲勝！':'目前 '+n+'，輪到玩家 '+p;a.disabled=n>=12;b.disabled=n>=11}
-function move(k){if(n+k>12)return;while(k--){let cell=board.children[n++];cell.style.background=p===1?'#bcdfc7':'#ffdc96';cell.textContent=n+' · P'+p}if(n<12)p=3-p;draw()}
-a.onclick=()=>move(1);b.onclick=()=>move(2);r.onclick=()=>{n=0;p=1;board.innerHTML=Array.from({length:12},(_,i)=>'<li>'+(i+1)+'</li>').join('');draw()};r.click()
-</script></html>
